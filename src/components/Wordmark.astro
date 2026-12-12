@@ -1,0 +1,9 @@
+---
+import Logo from './Logo.astro';
+interface Props { size?: number }
+const { size = 30 } = Astro.props;
+---
+<span class="wordmark"><Logo size={size} /><span>INMERSA</span></span>
+<style>
+  .wordmark{display:inline-flex;align-items:center;gap:.7rem;font-weight:600;letter-spacing:.22em;font-size:1.02rem;color:inherit}
+</style>

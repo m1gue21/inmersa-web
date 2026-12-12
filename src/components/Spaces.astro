@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import ventanal from '../assets/demo-ventanal.jpg';
+---
+<section class="section light" id="espacios">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow dk">Un solo servicio</span>
+      <h2>Para cada tipo de espacio</h2>
+      <p class="sub">Fotografiamos el lugar en 360°, lo conectamos por habitaciones o zonas y te entregamos un enlace para compartir o incrustar en tu web.</p>
+    </div>
+    <div class="grid">
+      <article class="card photo reveal" style="--d:.05s">
+        <Image src={ventanal} alt="Ventanal de una vivienda en Manizales" widths={[480, 800]} sizes="(max-width: 900px) 92vw, 560px" loading="lazy" format="webp" quality={74} />
+        <div class="over">
+          <span class="tagl">Viviendas y arriendos</span>
+          <h3>Que el interesado llegue ya decidido</h3>
+          <ul>
+            <li>Recorre cada habitación antes de visitar</li>
+            <li>Medidas y detalles en puntos de información</li>
+            <li>Un enlace para WhatsApp, redes y portales</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card dark reveal" style="--d:.15s">
+        <span class="tagl">Bodegas y almacenes</span>
+        <h3>Ver el sitio sin desplazarse</h3>
+        <ul>
+          <li>Pasillos y zonas de la bodega, una por una</li>
+          <li>Puntos por zona: qué hay, cuánto y dónde</li>
+          <li>Acceso que das o quitas a cada persona</li>
+        </ul>
+        <div class="soon">Piloto en preparación: cuéntanos tu caso y lo armamos contigo.</div>
+      </article>
+    </div>
+  </div>
+</section>
+<style>
+  .head{margin-bottom:2.6rem}
+  .eyebrow.dk{color:#4f8a00}.eyebrow.dk::before{background:#4f8a00}
+  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+  .card{border-radius:24px;overflow:hidden;position:relative;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;padding:30px;transition:transform .5s var(--ease),box-shadow .5s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -28px rgba(11,13,15,.5)}
+  .photo{color:#fff}
+  .photo :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+  .photo:hover :global(img){transform:scale(1.05)}
+  .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,15,.05) 20%,rgba(11,13,15,.88))}
+  .over{position:relative;z-index:1}
+  .dark{background:var(--graphite);color:#fff;border:1px solid #1d2227;background-image:radial-gradient(420px 260px at 100% 0,rgba(183,255,46,.14),transparent)}
+  .tagl{display:inline-block;font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:.8rem}
+  h3{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:1rem;letter-spacing:-.02em}
+  ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;color:#d4d8dc;font-size:.98rem}
+  li{padding-left:26px;position:relative}
+  li::before{content:"";position:absolute;left:0;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--lime);transform:rotate(45deg) scale(.8)}
+  .soon{margin-top:1.4rem;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:.86rem;color:#b9bec3}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}.card{min-height:380px;padding:24px}}
+</style>

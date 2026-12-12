@@ -1,0 +1,35 @@
+---
+const steps = [
+  ['01', 'Vamos y fotografiamos', 'Tomamos fotos 360° de cada espacio, con trípode y buena luz para que las ventanas se vean bien.'],
+  ['02', 'Armamos el recorrido', 'Conectamos las habitaciones o zonas y agregamos los puntos de información que necesites.'],
+  ['03', 'Recibes tu enlace', 'Lo compartes o lo incrustas en tu página. Nosotros lo alojamos y lo mantenemos.'],
+];
+---
+<section class="section proceso" id="proceso">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2>De la visita al enlace, en tres pasos</h2>
+    </div>
+    <ol class="steps">
+      {steps.map(([n, t, d], i) => (
+        <li class="reveal" style={`--d:${i * 0.12}s`}>
+          <span class="n">{n}</span>
+          <h3>{t}</h3>
+          <p>{d}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .proceso{background:var(--graphite-2)}
+  .head{margin-bottom:3rem}
+  .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative}
+  li{position:relative;padding:28px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);transition:border-color .4s,transform .5s var(--ease)}
+  li:hover{border-color:rgba(183,255,46,.45);transform:translateY(-5px)}
+  .n{display:block;font-size:2.6rem;font-weight:650;letter-spacing:-.04em;color:var(--lime);line-height:1;margin-bottom:1.2rem}
+  h3{font-size:1.3rem;margin-bottom:.6rem}
+  p{color:#b9bec3;font-size:.98rem}
+  @media (max-width:860px){.steps{grid-template-columns:1fr}}
+</style>

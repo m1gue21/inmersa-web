@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import sala from '../assets/demo-habitacion.jpg';
+import { site } from '../config';
+---
+<section class="section demo" id="demo">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Demo en vivo</span>
+      <h2>Recorre una casa de verdad</h2>
+      <p class="sub">Arrastra para mirar alrededor, toca las flechas para pasar de una habitación a otra y los puntos azules para leer detalles. Funciona igual en el celular.</p>
+    </div>
+    <div class="stage reveal-scale" data-src={site.demoUrl}>
+      <Image src={sala} alt="Habitación principal con ventanal, en un recorrido 360°" widths={[640, 1000, 1400]} sizes="(max-width: 1180px) 92vw, 1132px" loading="lazy" format="webp" quality={76} />
+      <div class="veil"></div>
+      <button class="play" type="button" aria-label="Iniciar el recorrido">
+        <span class="disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span>
+        <span class="label">Iniciar recorrido</span>
+      </button>
+      <div class="hint">Demo con una casa de Manizales</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .demo{background:linear-gradient(180deg,var(--graphite),var(--graphite-2))}
+  .head{margin-bottom:2.4rem}
+  .stage{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/9;min-height:340px;background:#000;border:1px solid var(--line);box-shadow:0 50px 110px -30px rgba(0,0,0,.8),0 0 0 1px rgba(183,255,46,.06)}
+  .stage :global(img),.stage :global(iframe){position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+  .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,15,.1),rgba(11,13,15,.55))}
+  .play{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;display:flex;flex-direction:column;align-items:center;gap:14px;background:none;border:0;color:#fff;font:inherit;cursor:pointer}
+  .disc{width:88px;height:88px;border-radius:50%;background:var(--lime);color:var(--graphite);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(183,255,46,.55);animation:pulse 2.4s infinite;transition:transform .4s var(--ease)}
+  .disc svg{width:34px;height:34px;margin-left:4px}
+  .play:hover .disc{transform:scale(1.08)}
+  .label{font-weight:600;font-size:.95rem;letter-spacing:.02em;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+  @keyframes pulse{70%{box-shadow:0 0 0 26px rgba(183,255,46,0)}100%{box-shadow:0 0 0 0 rgba(183,255,46,0)}}
+  .hint{position:absolute;left:18px;bottom:14px;font-size:.82rem;color:#c7ccd0;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+  .stage.live .veil,.stage.live .play,.stage.live .hint{display:none}
+  @media (max-width:700px){.stage{aspect-ratio:4/5;min-height:0}.disc{width:72px;height:72px}}
+</style>
+<script>
+  // El recorrido (varios MB) solo se carga cuando la persona lo pide: la página pesa poco y abre rápido.
+  const stage = document.querySelector<HTMLElement>('.stage');
+  stage?.querySelector('.play')?.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = stage.dataset.src ?? '';
+    f.title = 'Recorrido virtual de una casa en Manizales';
+    f.allow = 'fullscreen; accelerometer; gyroscope';
+    f.setAttribute('allowfullscreen', '');
+    stage.appendChild(f);
+    stage.classList.add('live');
+  });
+</script>

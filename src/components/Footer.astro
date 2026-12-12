@@ -1,0 +1,17 @@
+---
+import Wordmark from './Wordmark.astro';
+import { site } from '../config';
+---
+<footer>
+  <div class="wrap row">
+    <Wordmark size={26} />
+    <span class="tag">{site.tagline}</span>
+    <span class="copy">© {new Date().getFullYear()} {site.name} · {site.city}</span>
+  </div>
+</footer>
+<style>
+  footer{background:#07080a;color:var(--grey);padding:34px 0;font-size:.9rem;border-top:1px solid #15191d}
+  .row{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+  .tag{flex:1;text-align:center}
+  @media (max-width:760px){.tag{text-align:left;flex-basis:100%;order:3}}
+</style>

@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import { site } from '../config';
+interface Props { title?: string; description?: string }
+const {
+  title = `${site.name} · ${site.tagline}`,
+  description = 'Recorridos virtuales 360° de apartamentos, casas, bodegas y almacenes en Manizales. Se ven desde el celular, sin instalar nada.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B0D0F" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      // Revelado al entrar en pantalla.
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      document.querySelectorAll('.reveal, .reveal-scale').forEach((el) => io.observe(el));
+
+      // Barra superior: se funde al bajar.
+      const nav = document.querySelector('.nav');
+      const onScroll = () => nav?.classList.toggle('scrolled', window.scrollY > 24);
+      onScroll(); addEventListener('scroll', onScroll, { passive: true });
+    </script>
+  </body>
+</html>

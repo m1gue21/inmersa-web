@@ -1,0 +1,30 @@
+---
+import Wordmark from './Wordmark.astro';
+import { site, whatsappLink } from '../config';
+const wa = whatsappLink('Hola, quiero un recorrido virtual para mi espacio.');
+---
+<header class="nav">
+  <div class="wrap bar">
+    <a href="#inicio" class="home" aria-label="Inmersa, inicio"><Wordmark size={30} /></a>
+    <nav aria-label="Principal">
+      <a href="#demo">Demo</a>
+      <a href="#espacios">Espacios</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#paquetes">Paquetes</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn lime cta" href={wa ?? '#contacto'} target={wa ? '_blank' : undefined} rel={wa ? 'noopener' : undefined}>Cotizar</a>
+  </div>
+</header>
+<style>
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+  .nav.scrolled{background:rgba(11,13,15,.78);backdrop-filter:blur(14px) saturate(1.4);border-color:var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+  .home{text-decoration:none;color:#fff}
+  nav{display:flex;gap:30px}
+  nav a{color:#c4c8cc;text-decoration:none;font-size:.92rem;position:relative;padding:6px 0;transition:color .25s}
+  nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  nav a:hover{color:#fff}nav a:hover::after{transform:scaleX(1)}
+  .cta{padding:.6rem 1.2rem;font-size:.9rem}
+  @media (max-width:860px){nav{display:none}}
+</style>

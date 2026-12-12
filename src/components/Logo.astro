@@ -1,0 +1,17 @@
+---
+// Isotipo: un marco en perspectiva, a modo de puerta abierta. Cuatro facetas dan el volumen de la referencia.
+interface Props { size?: number; class?: string }
+const { size = 32, class: cls = '' } = Astro.props;
+---
+<svg class={cls} width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="Inmersa" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lg-left" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BEF0C"/><stop offset="1" stop-color="#6BB800"/></linearGradient>
+    <linearGradient id="lg-top" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F0FFC2"/><stop offset="1" stop-color="#B7FF2E"/></linearGradient>
+    <linearGradient id="lg-right" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FE600"/><stop offset="1" stop-color="#4F9400"/></linearGradient>
+    <linearGradient id="lg-bottom" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7FD400"/><stop offset="1" stop-color="#B7FF2E"/></linearGradient>
+  </defs>
+  <path d="M8 8 22 24 22 76 8 92Z" fill="url(#lg-left)"/>
+  <path d="M8 8 92 34 74 39 22 24Z" fill="url(#lg-top)"/>
+  <path d="M92 34 92 66 74 61 74 39Z" fill="url(#lg-right)"/>
+  <path d="M8 92 92 66 74 61 22 76Z" fill="url(#lg-bottom)"/>
+</svg>

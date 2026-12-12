@@ -1,0 +1,39 @@
+---
+const faqs = [
+  ['¿Necesito instalar algo para ver el recorrido?', 'No. Se abre desde un enlace en el navegador del celular o del computador, y también se puede incrustar en tu propia página.'],
+  ['¿Cuánto tarda la entrega?', 'Depende del tamaño del espacio. Un apartamento suele quedar listo en pocos días; te confirmamos el plazo al cotizar.'],
+  ['¿Qué pasa después de los 12 meses?', 'Puedes renovar el alojamiento por $100.000 COP al año por recorrido. Si no renuevas, el acceso se suspende, pero tus fotos no se pierden.'],
+  ['¿Sirve para bodegas y almacenes?', 'Sí. Se recorren las zonas y se agregan puntos con información de cada una. Estamos armando el primer piloto, así que lo cotizamos según tu caso.'],
+  ['¿Puedo ponerlo en mi sitio web o en un anuncio?', 'Sí. Recibes un enlace para compartir por WhatsApp o redes y un código para incrustarlo en tu página.'],
+];
+---
+<section class="section faq" id="preguntas">
+  <div class="wrap narrow">
+    <div class="reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Lo que suelen preguntarnos</h2>
+    </div>
+    <div class="list">
+      {faqs.map(([q, a], i) => (
+        <details class="reveal" style={`--d:${i * 0.06}s`}>
+          <summary>{q}<span aria-hidden="true"></span></summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .faq{background:var(--graphite)}
+  .narrow{max-width:820px}
+  .list{margin-top:2rem;border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line)}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-weight:600;font-size:1.06rem}
+  summary::-webkit-details-marker{display:none}
+  summary span{flex:none;width:22px;height:22px;position:relative}
+  summary span::before,summary span::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;background:var(--lime);transform:translate(-50%,-50%);transition:transform .35s var(--ease)}
+  summary span::after{transform:translate(-50%,-50%) rotate(90deg)}
+  details[open] summary span::after{transform:translate(-50%,-50%) rotate(0)}
+  details p{color:#b9bec3;padding:0 40px 22px 0;max-width:62ch}
+  summary:hover{color:var(--lime)}
+</style>
