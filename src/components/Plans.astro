@@ -1,52 +1,67 @@
 ---
-import { plans, whatsappLink } from '../config';
+import { packages, entryPlans, showRoadmap, whatsappLink } from '../config';
 ---
-<section class="section light" id="paquetes">
+<section class="section" id="paquetes">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow dk">Paquetes</span>
-      <h2>Precios claros, sin sorpresas</h2>
-      <p class="sub">Todos incluyen fotos en alta calidad, navegación entre espacios y 12 meses de alojamiento. Precios en pesos colombianos para un apartamento de hasta 6 escenas.</p>
+      <span class="eyebrow">Paquetes</span>
+      <h2>Elige hasta dónde quieres llegar</h2>
+      <p class="sub">Precios en pesos colombianos. Todos incluyen fotos 360° en alta calidad y 12 meses de alojamiento. Cada propiedad se cotiza según su tamaño.</p>
+      {showRoadmap && <p class="legend"><i></i>En construcción: lo estamos terminando y se entrega con el paquete.</p>}
     </div>
-    <div class="plans">
-      {plans.map((p, i) => {
+    <div class="pk">
+      {packages.map((p, i) => {
         const wa = whatsappLink(`Hola, me interesa el paquete ${p.name}.`);
         return (
-          <article class:list={['plan', 'reveal', { hl: p.highlight }]} style={`--d:${i * 0.1}s`}>
-            {p.highlight && <span class="badge">Más pedido</span>}
+          <article class:list={['card', 'reveal', { hl: p.highlight }]} style={`--d:${i * 0.1}s`}>
+            {p.highlight && <span class="badge">Más completo</span>}
             <h3>{p.name}</h3>
-            <div class="price">{p.price ? <><small>$</small>{p.price}<em>COP</em></> : <span class="quote">Cotización</span>}</div>
-            <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
-            <p class="note">{p.note}</p>
-            <a class:list={['btn', p.highlight ? 'lime' : 'dark']} href={wa ?? '#contacto'} target={wa ? '_blank' : undefined} rel={wa ? 'noopener' : undefined}>Elegir {p.name}</a>
+            <p class="who">{p.who}</p>
+            <div class="from">{p.from ? 'desde' : '\u00a0'}</div>
+            <div class="price"><small>$</small>{p.price}<em>COP</em></div>
+            <ul>
+              {p.features.map((f) => <li class:list={{ soon: showRoadmap && f.soon }}>{f.t}{showRoadmap && f.soon && <b>en construcción</b>}</li>)}
+            </ul>
+            <a class:list={['btn', p.highlight ? 'lime' : 'ghost']} href={wa ?? '#contacto'} target={wa ? '_blank' : undefined} rel={wa ? 'noopener' : undefined}>Cotizar {p.name}</a>
           </article>
         );
       })}
+    </div>
+    <div class="entry reveal">
+      <div><h3>¿Un solo apartamento?</h3><p>Para arriendos y ventas individuales hay dos paquetes más sencillos.</p></div>
+      <ul>{entryPlans.map((e) => <li><b>{e.name} <span>${e.price}</span></b><small>{e.note}</small></li>)}</ul>
     </div>
     <p class="renew reveal">Renovación del alojamiento: <b>$100.000 COP al año</b> por recorrido.</p>
   </div>
 </section>
 <style>
-  .head{margin-bottom:2.8rem}
-  .eyebrow.dk{color:#4f8a00}.eyebrow.dk::before{background:#4f8a00}
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-  .plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line-light);border-radius:24px;padding:30px;transition:transform .5s var(--ease),box-shadow .5s}
-  .plan:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(11,13,15,.4)}
-  .plan.hl{background:var(--graphite);color:#fff;border-color:var(--graphite);background-image:radial-gradient(380px 240px at 100% 0,rgba(183,255,46,.16),transparent)}
-  .badge{position:absolute;top:-13px;left:30px;background:var(--lime);color:var(--graphite);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
-  h3{font-size:1.25rem;font-weight:600;letter-spacing:-.01em}
-  .price{font-size:2.9rem;font-weight:650;letter-spacing:-.04em;margin:.7rem 0 1.4rem;line-height:1;display:flex;align-items:baseline;gap:4px}
-  .price small{font-size:1.3rem;font-weight:600;margin-right:2px}
-  .price em{font-style:normal;font-size:.9rem;font-weight:500;color:#6b7177;margin-left:6px;letter-spacing:0}
-  .hl .price em{color:#9aa0a6}
-  .quote{font-size:2.1rem}
-  ul{list-style:none;padding:0;margin:0 0 1.2rem;display:grid;gap:11px;font-size:.97rem}
-  li{padding-left:26px;position:relative;color:#3b4146}
-  .hl li{color:#d7dade}
-  li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:7px;border-left:2.5px solid #5a9c00;border-bottom:2.5px solid #5a9c00;transform:rotate(-45deg)}
-  .hl li::before{border-color:var(--lime)}
-  .note{margin:auto 0 1.3rem;padding-top:.6rem;font-size:.86rem;color:#6b7177}
-  .hl .note{color:#9aa0a6}
-  .renew{margin-top:1.6rem;color:#4b5157;font-size:.95rem}
-  @media (max-width:900px){.plans{grid-template-columns:1fr}}
+  #paquetes{background:var(--graphite)}
+  .head{margin-bottom:3rem}
+  .legend{display:flex;align-items:center;gap:10px;margin-top:1.2rem;font-size:.85rem;color:#9aa0a6}
+  .legend i{width:10px;height:10px;border-radius:3px;border:1.5px dashed var(--lime);flex:none}
+  .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .card{position:relative;display:flex;flex-direction:column;background:var(--graphite-2);border:1px solid var(--line);border-radius:24px;padding:32px 28px;transition:transform .5s var(--ease),border-color .4s}
+  .card:hover{transform:translateY(-6px);border-color:rgba(183,255,46,.4)}
+  .card.hl{background:linear-gradient(180deg,#1a2112,#12161A 60%);border-color:rgba(183,255,46,.55);box-shadow:0 30px 80px -40px rgba(183,255,46,.35)}
+  .badge{position:absolute;top:-13px;left:28px;background:var(--lime);color:var(--graphite);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  h3{font-size:1.3rem}
+  .who{color:#9aa0a6;font-size:.9rem;margin-top:.3rem;min-height:2.8em}
+  .from{margin-top:.9rem;font-size:.82rem;color:#8A8F94;height:1.2em}
+  .price{font-size:clamp(2rem,3vw,2.7rem);font-weight:650;letter-spacing:-.04em;margin:.2rem 0 1.4rem;line-height:1;display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+  .price small{font-size:1.2rem;font-weight:600}
+  .price em{font-style:normal;font-size:.85rem;font-weight:500;color:#8A8F94;letter-spacing:0;margin:0 4px}
+  ul{list-style:none;padding:0;margin:0 0 1.6rem;display:grid;gap:12px;font-size:.95rem;flex:1}
+  .card li{padding-left:26px;position:relative;color:#d7dade}
+  .card li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:7px;border-left:2.5px solid var(--lime);border-bottom:2.5px solid var(--lime);transform:rotate(-45deg)}
+  .card li.soon{color:#aab0b5}
+  .card li.soon::before{border-color:rgba(183,255,46,.5);border-style:dashed}
+  .card li b{display:inline-block;margin-left:8px;font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--lime);border:1px dashed rgba(183,255,46,.5);border-radius:999px;padding:1px 8px;vertical-align:middle}
+  .entry{margin-top:28px;display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:center;border:1px solid var(--line);border-radius:20px;padding:24px 28px}
+  .entry h3{font-size:1.15rem}.entry p{color:#9aa0a6;font-size:.92rem;margin-top:.3rem}
+  .entry ul{display:flex;gap:26px;flex-wrap:wrap;margin:0;flex:initial}
+  .entry li{display:flex;flex-direction:column;gap:2px;padding:0;max-width:260px}.entry li::before{display:none}
+  .entry li b{font-weight:600;border:0;padding:0;margin:0;font-size:1rem;letter-spacing:0;text-transform:none;color:#fff}.entry li b span{color:var(--lime);margin-left:6px}
+  .entry small{color:#8A8F94;font-size:.8rem}
+  .renew{margin-top:1.4rem;color:#9aa0a6;font-size:.92rem}.renew b{color:#fff}
+  @media (max-width:980px){.pk{grid-template-columns:1fr}.who{min-height:0}}
 </style>

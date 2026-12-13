@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import stats from '../assets/pf-stats.png';
+import heat from '../assets/pf-heat.png';
+const metrics = [
+  ['Visitas y visitantes', 'Cuánta gente abre el recorrido, por día.'],
+  ['Origen', 'WhatsApp, Instagram, portal o el QR del letrero.'],
+  ['Escenas vistas', 'Dónde se quedan y dónde abandonan.'],
+  ['Puntos tocados', 'Qué detalles buscan: medidas, cocina, terraza.'],
+  ['Clics en WhatsApp', 'Cuántos pasan de mirar a preguntar.'],
+  ['Mapa de calor', 'Hacia dónde miran dentro de cada espacio.'],
+];
+---
+<section class="section light" id="datos">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow dk">Análisis de datos</span>
+      <h2>Sabrás qué pasa dentro de tu recorrido</h2>
+      <p class="sub">Convertimos cada visita en información para decidir: qué canal funciona, qué espacio no convence y cuándo conviene compartir. Sin guardar datos personales.</p>
+    </div>
+    <div class="grid">
+      <div class="shots">
+        <div class="s1 reveal-scale"><Image src={stats} alt="Panel de estadísticas con visitas, tiempo medio, clics en WhatsApp y gráfico por día" widths={[640, 1000]} sizes="(max-width: 960px) 92vw, 600px" loading="lazy" format="webp" quality={80} /></div>
+        <div class="s2 reveal-scale"><Image src={heat} alt="Mapa de calor sobre una sala: zonas rojas donde más miran los visitantes" widths={[480, 800]} sizes="(max-width: 960px) 80vw, 420px" loading="lazy" format="webp" quality={78} /></div>
+        <span class="ex">Datos de ejemplo</span>
+      </div>
+      <ul class="mets">
+        {metrics.map(([t, d], i) => (
+          <li class="reveal" style={`--d:${i * 0.06}s`}><b>{t}</b><span>{d}</span></li>
+        ))}
+      </ul>
+    </div>
+    <div class="call reveal">
+      <div>
+        <h3>Y además, alguien que lo interprete</h3>
+        <p>Cada mes, un informe breve con lo que dicen los datos y qué hacer con ello: cambiar una foto, mover el enlace, publicar en el mejor día.</p>
+      </div>
+      <a class="btn dark" href="/plataforma#stats">Ver el panel de estadísticas</a>
+    </div>
+  </div>
+</section>
+<style>
+  .head{margin-bottom:3rem}
+  .eyebrow.dk{color:#4f8a00}.eyebrow.dk::before{background:#4f8a00}
+  .grid{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(24px,4vw,56px);align-items:center}
+  .shots{position:relative;padding-bottom:70px}
+  .s1{border-radius:18px;overflow:hidden;border:1px solid #cfccc3;background:#0B0D0F;box-shadow:0 30px 60px -30px rgba(11,13,15,.5)}
+  .s1 :global(img),.s2 :global(img){display:block;width:100%;height:auto}
+  .s2{position:absolute;right:-2%;bottom:0;width:62%;border-radius:14px;overflow:hidden;border:3px solid var(--warm);box-shadow:0 24px 50px -20px rgba(11,13,15,.6)}
+  .ex{position:absolute;left:12px;bottom:14px;font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#0B0D0F;color:var(--lime);padding:5px 11px;border-radius:999px}
+  .mets{list-style:none;padding:0;margin:0;display:grid;gap:0;border-top:1px solid var(--line-light)}
+  .mets li{display:flex;flex-direction:column;gap:2px;padding:15px 0;border-bottom:1px solid var(--line-light)}
+  .mets b{font-weight:600;font-size:1.02rem}.mets span{color:#5a6066;font-size:.93rem}
+  .call{margin-top:3rem;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--graphite);color:#fff;border-radius:22px;padding:28px 32px;background-image:radial-gradient(420px 220px at 100% 0,rgba(183,255,46,.16),transparent)}
+  .call h3{font-size:1.35rem;margin-bottom:.4rem}.call p{color:#b9bec3;max-width:56ch}
+  .call .btn.dark{background:var(--lime);color:var(--graphite)}.call .btn.dark:hover{background:#c6ff5c}
+  @media (max-width:960px){.grid{grid-template-columns:1fr}.s2{right:0;width:70%}}
+</style>

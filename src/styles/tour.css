@@ -1,0 +1,15 @@
+.tour-root{position:relative;background:#0B0D0F;overflow:hidden}
+.tour-host{position:absolute;inset:0}
+.tour-root .pnlm-panorama-info{display:none!important}
+.pin{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 15px/1 'Sora Variable',system-ui,sans-serif;cursor:pointer;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.45);transition:transform .25s}
+.pin:hover{transform:scale(1.15)}
+.pin.info{background:#B7FF2E;color:#0B0D0F}
+.pin.nav{background:#0B0D0F;color:#B7FF2E;border-color:#B7FF2E}
+.pin.pending{background:rgba(255,255,255,.2);color:#fff;border-style:dashed;animation:pinpulse 1.4s infinite}
+@keyframes pinpulse{50%{transform:scale(1.2)}}
+.pin span{position:absolute;left:42px;white-space:nowrap;background:rgba(11,13,15,.85);color:#fff;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:500;display:none}
+.pin:hover span{display:block}
+.tour-pop{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);width:min(92%,400px);background:rgba(11,13,15,.92);backdrop-filter:blur(10px);border:1px solid rgba(183,255,46,.35);border-radius:14px;padding:16px 44px 16px 18px;z-index:9;display:none;color:#fff;font-family:'Sora Variable',system-ui,sans-serif;line-height:1.45}
+.tour-pop b{display:block;margin-bottom:4px;color:#B7FF2E;font-weight:600}
+.tour-pop p{margin:0;font-size:.92rem;color:#d4d8dc}
+.tour-pop button{position:absolute;top:6px;right:10px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}

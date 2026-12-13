@@ -1,0 +1,321 @@
+---
+import '../styles/global.css';
+import '../styles/tour.css';
+import Wordmark from '../components/Wordmark.astro';
+import { whatsappLink } from '../config';
+const wa = whatsappLink('Hola, vi la plataforma de Inmersa y quiero cotizar.');
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plataforma · Inmersa</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/vendor/pannellum.css" />
+    <script is:inline src="/vendor/pannellum.js"></script>
+  </head>
+  <body class="pf">
+    <header class="pf-top">
+      <a href="/" class="pf-brand" aria-label="Volver al sitio"><Wordmark size={26} /></a>
+      <div class="pf-demo"><i></i>Modo demo · lo que cambies aquí no se guarda</div>
+      <a class="btn lime pf-cta" href={wa ?? '/#paquetes'} target={wa ? '_blank' : undefined} rel={wa ? 'noopener' : undefined}>Cotizar</a>
+    </header>
+
+    <div class="pf-shell">
+      <nav class="pf-tabs" role="tablist" aria-label="Secciones del panel">
+        <button role="tab" data-tab="editor" class="on">Recorrido</button>
+        <button role="tab" data-tab="stats">Estadísticas</button>
+        <button role="tab" data-tab="share">Compartir</button>
+      </nav>
+
+      <main>
+        <!-- RECORRIDO -->
+        <section data-panel="editor" class="pf-panel on">
+          <div class="pf-head">
+            <div><h1>Casa en Manizales</h1><p>Haz clic sobre la panorámica para agregar un punto de información o un enlace a otra escena.</p></div>
+            <label class="pf-switch"><input type="checkbox" id="active" checked /><span></span>Acceso activo</label>
+          </div>
+          <div class="pf-grid">
+            <div>
+              <div class="pf-viewer"><div id="stage"></div><div id="off" class="pf-off" hidden><div><b>Este recorrido no está disponible</b><p>Así lo ve quien abre el enlace cuando el acceso está suspendido.</p></div></div></div>
+              <div id="thumbs" class="pf-thumbs" aria-label="Escenas"></div>
+            </div>
+            <aside class="pf-side">
+              <div id="newbox" class="pf-card" hidden>
+                <h3>Nuevo punto</h3>
+                <p class="pf-muted" id="newpos"></p>
+                <label>Tipo
+                  <select id="newtype"><option value="info">Información</option><option value="nav">Enlace a otra escena</option></select>
+                </label>
+                <label id="rowtarget" hidden>Lleva a
+                  <select id="newtarget"></select>
+                </label>
+                <label>Título<input id="newtext" maxlength="60" placeholder="Ej. Cocina integral" /></label>
+                <label id="rowdetail">Detalle<textarea id="newdetail" rows="3" maxlength="240" placeholder="Medidas, materiales, qué incluye…"></textarea></label>
+                <div class="pf-row"><button class="btn lime" id="newsave" type="button">Guardar punto</button><button class="btn ghost" id="newcancel" type="button">Cancelar</button></div>
+              </div>
+              <div class="pf-card">
+                <h3>Puntos de esta escena <span id="count" class="pf-count"></span></h3>
+                <ul id="list" class="pf-list"></ul>
+                <p class="pf-muted pf-empty" id="empty" hidden>Todavía no hay puntos. Haz clic en la panorámica para crear el primero.</p>
+              </div>
+              <div class="pf-card pf-soft"><b>En el servicio real</b><p>Aquí también se suben las fotos 360° (se mejoran solas) y se ordenan las escenas. En esta demostración esas funciones están desactivadas.</p></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+        <section data-panel="stats" class="pf-panel">
+          <div class="pf-head">
+            <div><h1>Estadísticas</h1><p>Qué hace la gente dentro de tu recorrido, sin guardar datos personales.</p></div>
+            <div class="pf-range" role="group" aria-label="Periodo"><button data-days="7">7 días</button><button data-days="30" class="on">30 días</button><button data-days="90">90 días</button></div>
+          </div>
+          <div class="pf-banner">Datos de ejemplo generados para la demostración. En un recorrido real se miden de verdad.</div>
+          <div class="pf-kpis" id="kpis"></div>
+          <div class="pf-cols">
+            <div class="pf-card pf-wide"><h3>Visitas por día</h3><div id="chart" class="pf-chart"></div></div>
+            <div class="pf-card"><h3>De dónde llegan</h3><div id="origins"></div></div>
+          </div>
+          <div class="pf-cols">
+            <div class="pf-card"><h3>Embudo por escena <span class="pf-muted">% de visitas que la alcanzan</span></h3><div id="funnel"></div></div>
+            <div class="pf-card"><h3>Puntos más tocados</h3><ol id="taps" class="pf-taps"></ol></div>
+          </div>
+          <div class="pf-card">
+            <div class="pf-heat-head"><h3>Mapa de calor <span class="pf-muted">hacia dónde miran</span></h3><select id="heatscene" aria-label="Escena del mapa de calor"></select></div>
+            <div class="pf-heat"><img id="heatimg" alt="" /><canvas id="heatcv"></canvas></div>
+          </div>
+          <div class="pf-card pf-ins"><h3>Lectura de ejemplo</h3><ul id="insights"></ul></div>
+        </section>
+
+        <!-- COMPARTIR -->
+        <section data-panel="share" class="pf-panel">
+          <div class="pf-head"><div><h1>Compartir</h1><p>Un enlace para WhatsApp y redes, y un código para incrustar el recorrido en tu propia página.</p></div></div>
+          <div class="pf-card"><h3>Enlace</h3><div class="pf-copy"><input id="link" readonly /><button class="btn lime" data-copy="link" type="button">Copiar</button></div></div>
+          <div class="pf-card"><h3>Código para incrustar</h3><div class="pf-copy"><textarea id="embed" readonly rows="3"></textarea><button class="btn lime" data-copy="embed" type="button">Copiar</button></div></div>
+          <div class="pf-card pf-soft"><b>Alojamiento</b><p>El recorrido queda en línea 12 meses desde la entrega. Después se renueva por año; si no se renueva, el acceso se suspende pero nada se borra.</p></div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      import casa from '../data/casa.json';
+      import { createTour } from '../scripts/tour.js';
+      import { makeStats, heatPoints } from '../scripts/stats.js';
+
+      const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+      const scenes: any[] = casa.scenes.map((s) => ({ ...s, hotspots: s.hotspots.map((h: any, i: number) => ({ ...h, id: `${s.id}-${i}` })) }));
+      let uid = 0, cur = casa.start, pending: any = null;
+
+      // ---------- Pestañas ----------
+      const tabs = document.querySelectorAll<HTMLButtonElement>('.pf-tabs button');
+      const panels = document.querySelectorAll<HTMLElement>('.pf-panel');
+      function openTab(name: string) {
+        tabs.forEach((t) => t.classList.toggle('on', t.dataset.tab === name));
+        panels.forEach((p) => p.classList.toggle('on', p.dataset.panel === name));
+        history.replaceState(null, '', '#' + name);
+        if (name === 'stats') renderStats();
+        if (name === 'editor') window.dispatchEvent(new Event('resize'));
+      }
+      tabs.forEach((t) => (t.onclick = () => openTab(t.dataset.tab!)));
+
+      // ---------- Editor ----------
+      const tour = createTour({ el: $('stage'), scenes, start: casa.start, autoRotate: 0, onScene: (id: string) => { cur = id; cancelNew(); renderThumbs(); renderList(); } });
+      const sceneOf = (id: string) => scenes.find((s) => s.id === id)!;
+
+      function renderThumbs() {
+        const box = $('thumbs'); box.innerHTML = '';
+        for (const s of scenes) {
+          const b = document.createElement('button'); b.type = 'button'; b.className = s.id === cur ? 'on' : '';
+          b.innerHTML = `<img src="${s.thumb}" alt="" loading="lazy" /><span></span>`; (b.querySelector('span') as HTMLElement).textContent = s.title;
+          b.onclick = () => tour.load(s.id); box.appendChild(b);
+        }
+      }
+      function renderList() {
+        const s = sceneOf(cur), ul = $('list'); ul.innerHTML = '';
+        $('count').textContent = String(s.hotspots.length);
+        $('empty').hidden = s.hotspots.length > 0;
+        for (const h of s.hotspots) {
+          const li = document.createElement('li');
+          li.innerHTML = `<button type="button" class="pf-go"><i class="${h.target ? 'nav' : 'info'}">${h.target ? '→' : 'i'}</i><span></span></button><button type="button" class="pf-del" aria-label="Borrar punto">×</button>`;
+          (li.querySelector('span') as HTMLElement).textContent = h.text || (h.target ? 'Enlace' : 'Punto');
+          (li.querySelector('.pf-go') as HTMLElement).onclick = () => tour.look(h.pitch, h.yaw);
+          (li.querySelector('.pf-del') as HTMLElement).onclick = () => { s.hotspots = s.hotspots.filter((x: any) => x.id !== h.id); tour.remove(s.id, h.id); renderList(); };
+          ul.appendChild(li);
+        }
+      }
+
+      // Clic (sin arrastre) sobre la panorámica = nuevo punto.
+      let down: { x: number; y: number } | null = null;
+      tour.host.addEventListener('pointerdown', (e: PointerEvent) => { down = { x: e.clientX, y: e.clientY }; });
+      tour.host.addEventListener('pointerup', (e: PointerEvent) => {
+        if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) return;
+        if ((e.target as HTMLElement).closest('.pin, .pnlm-controls-container, .tour-pop')) return;
+        const [pitch, yaw] = tour.coords(e);
+        startNew(Math.round(yaw * 10) / 10, Math.round(pitch * 10) / 10);
+      });
+      function startNew(yaw: number, pitch: number) {
+        cancelNew();
+        pending = { id: 'pend', yaw, pitch, pending: true, target: null, text: '' };
+        tour.add(cur, pending);
+        $('newbox').hidden = false; $('newpos').textContent = `Posición: ${yaw.toFixed(0)}° horizontal, ${pitch.toFixed(0)}° vertical`;
+        const sel = $<HTMLSelectElement>('newtarget'); sel.innerHTML = '';
+        scenes.filter((s) => s.id !== cur).forEach((s) => sel.add(new Option(s.title, s.id)));
+        ($('newtext') as HTMLInputElement).value = ''; ($('newdetail') as HTMLTextAreaElement).value = '';
+        $('newtext').focus({ preventScroll: true });
+      }
+      function cancelNew() { if (pending) { try { tour.remove(cur, 'pend'); } catch {} pending = null; } $('newbox').hidden = true; }
+      $<HTMLSelectElement>('newtype').onchange = (e) => { const nav = (e.target as HTMLSelectElement).value === 'nav'; $('rowtarget').hidden = !nav; $('rowdetail').hidden = nav; };
+      $('newcancel').onclick = cancelNew;
+      $('newsave').onclick = () => {
+        if (!pending) return;
+        const nav = $<HTMLSelectElement>('newtype').value === 'nav';
+        const target = nav ? $<HTMLSelectElement>('newtarget').value : null;
+        const text = ($('newtext') as HTMLInputElement).value.trim() || (nav ? 'Ir a ' + sceneOf(target!).title.toLowerCase() : 'Punto de información');
+        const h = { id: `n${++uid}`, yaw: pending.yaw, pitch: pending.pitch, target, text, detail: nav ? '' : ($('newdetail') as HTMLTextAreaElement).value.trim() };
+        const sc = cur; cancelNew(); sceneOf(sc).hotspots.push(h); tour.add(sc, h); renderList();
+      };
+      $<HTMLInputElement>('active').onchange = (e) => { $('off').hidden = (e.target as HTMLInputElement).checked; };
+
+      // ---------- Estadísticas (datos de ejemplo) ----------
+      let days = 30;
+      document.querySelectorAll<HTMLButtonElement>('.pf-range button').forEach((b) => (b.onclick = () => {
+        days = Number(b.dataset.days); document.querySelectorAll('.pf-range button').forEach((x) => x.classList.toggle('on', x === b)); renderStats();
+      }));
+      const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      const fmt = (n: number) => n.toLocaleString('es-CO');
+      function renderStats() {
+        const st = makeStats(scenes, days);
+        $('kpis').innerHTML = [['Visitas', fmt(st.visits)], ['Visitantes distintos', fmt(st.visitors)], ['Tiempo medio', fmtTime(st.seconds)], ['Clics en WhatsApp', fmt(st.whatsapp)]]
+          .map(([k, v]) => `<div class="pf-kpi"><span>${k}</span><b>${v}</b></div>`).join('');
+        // Gráfico de línea
+        const W = 640, H = 220, pad = 28, max = Math.max(...st.series.map((d: any) => d.visits)) * 1.15;
+        const x = (i: number) => pad + (i * (W - pad * 2)) / (st.series.length - 1), y = (v: number) => H - pad - (v / max) * (H - pad * 2);
+        const pts = st.series.map((d: any, i: number) => `${x(i).toFixed(1)},${y(d.visits).toFixed(1)}`).join(' ');
+        const area = `${x(0)},${H - pad} ${pts} ${x(st.series.length - 1)},${H - pad}`;
+        const ticks = [0, 0.5, 1].map((f) => Math.round(max * f));
+        $('chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Visitas por día"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7FF2E" stop-opacity=".35"/><stop offset="1" stop-color="#B7FF2E" stop-opacity="0"/></linearGradient></defs>`
+          + ticks.map((t) => `<line x1="${pad}" x2="${W - pad}" y1="${y(t)}" y2="${y(t)}" stroke="rgba(255,255,255,.08)"/><text x="${pad - 6}" y="${y(t) + 4}" text-anchor="end" fill="#8A8F94" font-size="11">${t}</text>`).join('')
+          + `<polygon points="${area}" fill="url(#ga)"/><polyline points="${pts}" fill="none" stroke="#B7FF2E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+        $('origins').innerHTML = st.origins.map((o: any) => `<div class="pf-bar"><div class="pf-barl"><span>${o.name}</span><b>${o.pct} %</b></div><div class="pf-track"><i style="width:${o.pct * 2}%"></i></div></div>`).join('');
+        $('funnel').innerHTML = st.funnel.map((f: any) => `<div class="pf-bar"><div class="pf-barl"><span>${f.title}</span><b>${f.pct} %</b></div><div class="pf-track"><i style="width:${f.pct}%"></i></div></div>`).join('');
+        $('taps').innerHTML = st.taps.map((t: any) => `<li><span><b></b><em></em></span><strong>${fmt(t.n)}</strong></li>`).join('');
+        $('taps').querySelectorAll('li').forEach((li, i) => { li.querySelector('b')!.textContent = st.taps[i].text; li.querySelector('em')!.textContent = st.taps[i].scene; });
+        $('insights').innerHTML = st.insights.map((t: string) => `<li></li>`).join('');
+        $('insights').querySelectorAll('li').forEach((li, i) => (li.textContent = st.insights[i]));
+        drawHeat();
+      }
+      const hs = $<HTMLSelectElement>('heatscene');
+      scenes.forEach((s) => hs.add(new Option(s.title, s.id)));
+      hs.value = scenes[1].id; hs.onchange = drawHeat;
+      function drawHeat() {
+        const s = sceneOf(hs.value), img = $<HTMLImageElement>('heatimg'), cv = $<HTMLCanvasElement>('heatcv');
+        const paint = () => {
+          const W = 1024, H = 512; cv.width = W; cv.height = H;
+          const off = document.createElement('canvas'); off.width = W; off.height = H; const o = off.getContext('2d')!;
+          for (const p of heatPoints(s, s.id.charCodeAt(0) * 97 + days)) {
+            const cx = ((p.yaw + 180) / 360) * W, cy = (0.5 - p.pitch / 180) * H, r = 90 + p.w * 70;
+            for (const dx of [-W, 0, W]) { const g = o.createRadialGradient(cx + dx, cy, 0, cx + dx, cy, r); g.addColorStop(0, `rgba(0,0,0,${0.5 * p.w + 0.1})`); g.addColorStop(1, 'rgba(0,0,0,0)'); o.fillStyle = g; o.fillRect(cx + dx - r, cy - r, r * 2, r * 2); }
+          }
+          const d = o.getImageData(0, 0, W, H), c = cv.getContext('2d')!, out = c.createImageData(W, H);
+          const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+          for (let i = 0; i < d.data.length; i += 4) {
+            const t = Math.min(1, d.data[i + 3] / 255 * 1.5);
+            if (t < 0.06) continue;
+            let r, g, b;
+            if (t < 0.5) { const k = t / 0.5; r = lerp(183, 255, k); g = lerp(255, 214, k); b = lerp(46, 40, k); }
+            else { const k = (t - 0.5) / 0.5; r = 255; g = lerp(214, 90, k); b = lerp(40, 40, k); }
+            out.data[i] = r; out.data[i + 1] = g; out.data[i + 2] = b; out.data[i + 3] = Math.round(Math.min(0.78, t * 1.1) * 255);
+          }
+          c.putImageData(out, 0, 0);
+        };
+        img.onload = paint; img.src = s.thumb.replace('-t.jpg', '.jpg'); if (img.complete) paint();
+      }
+
+      // ---------- Compartir ----------
+      const url = `${location.origin}/recorrido`;
+      ($('link') as HTMLInputElement).value = url;
+      ($('embed') as HTMLTextAreaElement).value = `<iframe src="${url}" width="100%" height="600" style="border:0" allowfullscreen loading="lazy" title="Recorrido virtual"></iframe>`;
+      document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => (b.onclick = async () => {
+        const t = ($(b.dataset.copy!) as HTMLInputElement).value;
+        try { await navigator.clipboard.writeText(t); b.textContent = 'Copiado'; } catch { ($(b.dataset.copy!) as HTMLInputElement).select(); b.textContent = 'Selecciona y copia'; }
+        setTimeout(() => (b.textContent = 'Copiar'), 1800);
+      }));
+
+      const first = location.hash.slice(1);
+      openTab(['editor', 'stats', 'share'].includes(first) ? first : 'editor');
+      renderThumbs(); renderList();
+    </script>
+
+    <style is:global>
+      body.pf{margin:0;background:#0B0D0F;color:#fff;min-height:100svh}
+      .pf-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;background:rgba(11,13,15,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+      .pf-brand{text-decoration:none;color:#fff}
+      .pf-demo{display:flex;align-items:center;gap:10px;font-size:.82rem;color:#c9cdd1;background:rgba(183,255,46,.08);border:1px solid rgba(183,255,46,.3);padding:6px 14px;border-radius:999px;text-align:center}
+      .pf-demo i{width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none;animation:ping 2s infinite}
+      .pf-cta{padding:.55rem 1.1rem;font-size:.9rem}
+      .pf-shell{max-width:1240px;margin:0 auto;padding:22px 24px 80px}
+      .pf-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto}
+      .pf-tabs button{background:none;border:0;border-bottom:2px solid transparent;color:#9aa0a6;font:600 .95rem var(--font);padding:12px 18px;cursor:pointer;white-space:nowrap;margin-bottom:-1px;transition:color .25s}
+      .pf-tabs button:hover{color:#fff}.pf-tabs button.on{color:var(--lime);border-color:var(--lime)}
+      .pf-panel{display:none}.pf-panel.on{display:block;animation:fadeup .5s var(--ease)}
+      @keyframes fadeup{from{opacity:0;transform:translateY(10px)}}
+      .pf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+      .pf-head h1{font-size:clamp(1.5rem,3vw,2.1rem)}
+      .pf-head p{color:#9aa0a6;margin-top:6px;font-size:.95rem;max-width:62ch}
+      .pf-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}.pf-grid>*{min-width:0}
+      .pf-viewer{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;min-height:320px;background:#000}
+      .pf-viewer #stage{position:absolute;inset:0}
+      .pf-off{position:absolute;inset:0;z-index:20;background:rgba(7,8,10,.94);display:grid;place-items:center;text-align:center;padding:24px}
+      .pf-off[hidden]{display:none}.pf-off b{display:block;font-size:1.2rem;margin-bottom:6px}.pf-off p{color:#9aa0a6;font-size:.92rem;max-width:36ch;margin:0 auto}
+      .pf-thumbs{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:thin}
+      .pf-thumbs button{flex:0 0 auto;width:132px;background:none;border:2px solid transparent;border-radius:12px;padding:0;cursor:pointer;overflow:hidden;position:relative;color:#fff;transition:border-color .25s,transform .3s var(--ease)}
+      .pf-thumbs button:hover{transform:translateY(-2px)}.pf-thumbs button.on{border-color:var(--lime)}
+      .pf-thumbs img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
+      .pf-thumbs span{display:block;font:500 .72rem var(--font);padding:6px 8px;background:#12161A;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .pf-card{background:var(--graphite-2);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+      .pf-card h3{font-size:1rem;margin-bottom:12px;font-weight:600;letter-spacing:-.01em}
+      .pf-soft{background:rgba(183,255,46,.05);border-color:rgba(183,255,46,.22)}.pf-soft b{color:var(--lime)}.pf-soft p{color:#b9bec3;font-size:.9rem;margin-top:6px}
+      .pf-muted{color:#8A8F94;font-size:.84rem;font-weight:400}
+      .pf-count{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:rgba(183,255,46,.15);color:var(--lime);font-size:.76rem;margin-left:6px}
+      .pf-card label{display:block;font-size:.82rem;color:#9aa0a6;margin-bottom:12px}
+      .pf-card input,.pf-card select,.pf-card textarea{width:100%;margin-top:6px;background:#0B0D0F;border:1px solid #2a3036;border-radius:10px;color:#fff;font:inherit;font-size:.92rem;padding:10px 12px}
+      .pf-card input:focus,.pf-card select:focus,.pf-card textarea:focus{outline:none;border-color:var(--lime)}
+      .pf-row{display:flex;gap:8px;flex-wrap:wrap}.pf-row .btn{padding:.6rem 1rem;font-size:.88rem}
+      .pf-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+      .pf-list li{display:flex;align-items:center;gap:6px;background:#0B0D0F;border:1px solid #20262b;border-radius:10px}
+      .pf-go{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;font:inherit;font-size:.9rem;text-align:left;padding:9px 10px;cursor:pointer;min-width:0}
+      .pf-go span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .pf-go i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 .75rem var(--font);font-style:normal}
+      .pf-go i.info{background:var(--lime);color:#0B0D0F}.pf-go i.nav{background:#0B0D0F;color:var(--lime);border:1px solid var(--lime)}
+      .pf-del{background:none;border:0;color:#8A8F94;font-size:1.3rem;cursor:pointer;padding:6px 12px}.pf-del:hover{color:#ff6b5a}
+      .pf-empty{margin:0}
+      .pf-switch{display:inline-flex;align-items:center;gap:10px;font-size:.92rem;cursor:pointer;user-select:none}
+      .pf-switch input{position:absolute;opacity:0}.pf-switch span{width:44px;height:26px;border-radius:999px;background:#2a3036;position:relative;transition:background .3s}
+      .pf-switch span::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .3s var(--ease)}
+      .pf-switch input:checked+span{background:var(--lime)}.pf-switch input:checked+span::after{transform:translateX(18px);background:#0B0D0F}
+      .pf-switch input:focus-visible+span{outline:2px solid var(--lime);outline-offset:3px}
+      .pf-range{display:inline-flex;background:#12161A;border:1px solid var(--line);border-radius:12px;padding:3px}
+      .pf-range button{background:none;border:0;color:#9aa0a6;font:600 .85rem var(--font);padding:8px 14px;border-radius:9px;cursor:pointer}.pf-range button.on{background:var(--lime);color:#0B0D0F}
+      .pf-banner{background:rgba(255,214,40,.08);border:1px solid rgba(255,214,40,.3);color:#e9d98a;border-radius:12px;padding:10px 14px;font-size:.86rem;margin-bottom:16px}
+      .pf-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+      .pf-kpi{background:var(--graphite-2);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+      .pf-kpi span{display:block;color:#9aa0a6;font-size:.84rem}.pf-kpi b{display:block;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:650;letter-spacing:-.03em;margin-top:4px}
+      .pf-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pf-cols .pf-wide{grid-column:auto}
+      .pf-cols:first-of-type{grid-template-columns:1.6fr 1fr}
+      .pf-chart svg{width:100%;height:auto;display:block}
+      .pf-bar{margin-bottom:12px}.pf-barl{display:flex;justify-content:space-between;font-size:.86rem;margin-bottom:5px;gap:10px}.pf-barl span{color:#c9cdd1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pf-barl b{font-weight:600}
+      .pf-track{height:8px;border-radius:99px;background:#20262b;overflow:hidden}.pf-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8FE600,#B7FF2E);transition:width .8s var(--ease)}
+      .pf-taps{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+      .pf-taps li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #20262b}.pf-taps li:last-child{border:0}
+      .pf-taps b{display:block;font-weight:600;font-size:.92rem}.pf-taps em{display:block;font-style:normal;color:#8A8F94;font-size:.78rem}.pf-taps strong{color:var(--lime);font-size:1.05rem}
+      .pf-heat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.pf-heat-head h3{margin:0}.pf-heat-head select{width:auto;margin:0;background:#0B0D0F;border:1px solid #2a3036;color:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:.88rem}
+      .pf-heat{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:2/1;background:#000}.pf-heat img,.pf-heat canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}.pf-heat canvas{mix-blend-mode:normal;opacity:.9}
+      .pf-ins ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}.pf-ins li{padding-left:22px;position:relative;color:#c9cdd1;font-size:.94rem}.pf-ins li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:3px;background:var(--lime);transform:rotate(45deg)}
+      .pf-copy{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}.pf-copy input,.pf-copy textarea{flex:1;min-width:240px;margin:0!important;font-family:ui-monospace,Menlo,monospace!important;font-size:.82rem!important;resize:none}.pf-copy .btn{padding:.6rem 1.2rem}
+      @media (max-width:980px){.pf-grid{grid-template-columns:1fr}.pf-kpis{grid-template-columns:repeat(2,1fr)}.pf-cols,.pf-cols:first-of-type{grid-template-columns:1fr}}
+      @media (max-width:640px){.pf-top{padding:10px 14px}.pf-demo{display:none}.pf-shell{padding:16px 14px 60px}.pf-viewer{aspect-ratio:4/5}.pf-card{padding:16px}}
+    </style>
+  </body>
+</html>

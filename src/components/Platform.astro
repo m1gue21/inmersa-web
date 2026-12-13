@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import editor from '../assets/pf-editor.png';
+const points = [
+  ['Edita tus puntos', 'Haz clic sobre la panorámica y agrega medidas, precios o un enlace a otra habitación. Se ve al instante.'],
+  ['Enciende o apaga el acceso', 'Si la propiedad se arrienda o se vende, suspendes el recorrido con un clic y lo reactivas cuando quieras.'],
+  ['Comparte donde sea', 'Un enlace para WhatsApp y redes, y un código para incrustarlo en tu página web.'],
+];
+---
+<section class="section plat" id="plataforma">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">La plataforma</span>
+      <h2>No es solo un recorrido: es un panel que controlas</h2>
+      <p class="sub">Cada cliente recibe acceso a una plataforma donde ve y ajusta su recorrido sin depender de nadie.</p>
+    </div>
+    <div class="cols">
+      <ul class="pts">
+        {points.map(([t, d], i) => (
+          <li class="reveal" style={`--d:${i * 0.1}s`}><span class="n">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>
+        ))}
+      </ul>
+      <div class="shot reveal-scale">
+        <Image src={editor} alt="Panel de Inmersa editando un recorrido: lista de puntos de información y visor 360°" widths={[640, 960, 1400]} sizes="(max-width: 960px) 92vw, 640px" loading="lazy" format="webp" quality={80} />
+      </div>
+    </div>
+    <a class="btn lime go reveal" href="/plataforma">Probar la plataforma ahora
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <p class="fine">Es una demostración: puedes agregar y borrar puntos y nada se guarda.</p>
+  </div>
+</section>
+<style>
+  .plat{background:var(--graphite-2)}
+  .head{margin-bottom:3rem}
+  .cols{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,56px);align-items:center}
+  .pts{list-style:none;padding:0;margin:0;display:grid;gap:26px}
+  .pts li{display:flex;gap:18px}
+  .n{flex:none;width:40px;height:40px;border-radius:12px;background:var(--lime);color:var(--graphite);display:grid;place-items:center;font-weight:700}
+  h3{font-size:1.2rem;margin-bottom:.4rem}
+  p{color:#b9bec3;font-size:.98rem}
+  .shot{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(183,255,46,.07)}
+  .shot :global(img){display:block;width:100%;height:auto}
+  .go{margin-top:2.4rem}
+  .fine{margin-top:.8rem;font-size:.85rem;color:#8A8F94}
+  @media (max-width:960px){.cols{grid-template-columns:1fr}}
+</style>

@@ -19,6 +19,12 @@ import { site } from '../config';
       </button>
       <div class="hint">Demo con una casa de Manizales</div>
     </div>
+    <div class="after reveal">
+      <p>¿Quieres ver cómo se edita y qué datos entrega?</p>
+      <a class="btn lime" href="/plataforma">Probar la plataforma
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -36,6 +42,7 @@ import { site } from '../config';
   @keyframes pulse{70%{box-shadow:0 0 0 26px rgba(183,255,46,0)}100%{box-shadow:0 0 0 0 rgba(183,255,46,0)}}
   .hint{position:absolute;left:18px;bottom:14px;font-size:.82rem;color:#c7ccd0;text-shadow:0 1px 8px rgba(0,0,0,.7)}
   .stage.live .veil,.stage.live .play,.stage.live .hint{display:none}
+  .after{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:1.6rem}.after p{color:#b9bec3}
   @media (max-width:700px){.stage{aspect-ratio:4/5;min-height:0}.disc{width:72px;height:72px}}
 </style>
 <script>

@@ -1,0 +1,288 @@
+{
+ "title": "Casa en Manizales",
+ "start": "6f22a3f733",
+ "scenes": [
+  {
+   "id": "6f22a3f733",
+   "title": "Entrada",
+   "file": "/demo/6f22a3f733.jpg",
+   "thumb": "/demo/6f22a3f733-t.jpg",
+   "hotspots": [
+    {
+     "yaw": -133.2,
+     "pitch": -18,
+     "target": "047d36cf17",
+     "text": "Ir a cocina y sala",
+     "detail": ""
+    },
+    {
+     "yaw": 90,
+     "pitch": -5.4,
+     "target": "fe1cb6e3c7",
+     "text": "Ir al pasillo",
+     "detail": ""
+    },
+    {
+     "yaw": 2.5,
+     "pitch": -7.2,
+     "target": null,
+     "text": "Puerta de entrada",
+     "detail": "Puerta principal en madera con cerradura digital."
+    }
+   ]
+  },
+  {
+   "id": "047d36cf17",
+   "title": "Cocina y sala",
+   "file": "/demo/047d36cf17.jpg",
+   "thumb": "/demo/047d36cf17-t.jpg",
+   "hotspots": [
+    {
+     "yaw": 88.2,
+     "pitch": -1.8,
+     "target": "fe1cb6e3c7",
+     "text": "Ir al pasillo",
+     "detail": ""
+    },
+    {
+     "yaw": -160.2,
+     "pitch": -14.4,
+     "target": "383dc36644",
+     "text": "Ir a sala y comedor",
+     "detail": ""
+    },
+    {
+     "yaw": 3.6,
+     "pitch": -7.2,
+     "target": null,
+     "text": "Entrada principal",
+     "detail": "Puerta en madera con cerradura digital y banca con perchero."
+    },
+    {
+     "yaw": -131.4,
+     "pitch": -18,
+     "target": null,
+     "text": "Cocina",
+     "detail": "Isla en madera y concreto con estufa a gas y 4 butacos."
+    }
+   ]
+  },
+  {
+   "id": "383dc36644",
+   "title": "Sala y comedor",
+   "file": "/demo/383dc36644.jpg",
+   "thumb": "/demo/383dc36644-t.jpg",
+   "hotspots": [
+    {
+     "yaw": 28.8,
+     "pitch": -10.8,
+     "target": "047d36cf17",
+     "text": "Ir a cocina y entrada",
+     "detail": ""
+    },
+    {
+     "yaw": -117,
+     "pitch": -18,
+     "target": null,
+     "text": "Estufa de leña",
+     "detail": "Chimenea negra con zona de leña junto al ventanal."
+    },
+    {
+     "yaw": -162,
+     "pitch": -7.2,
+     "target": null,
+     "text": "Terraza",
+     "detail": "Terraza en deck con vista a las montañas."
+    }
+   ]
+  },
+  {
+   "id": "fe1cb6e3c7",
+   "title": "Pasillo",
+   "file": "/demo/fe1cb6e3c7.jpg",
+   "thumb": "/demo/fe1cb6e3c7-t.jpg",
+   "hotspots": [
+    {
+     "yaw": -165.6,
+     "pitch": 3.6,
+     "target": "047d36cf17",
+     "text": "Ir a cocina",
+     "detail": ""
+    },
+    {
+     "yaw": 23.4,
+     "pitch": 5.4,
+     "target": "72a74718af",
+     "text": "Ir a habitación principal",
+     "detail": ""
+    },
+    {
+     "yaw": 72,
+     "pitch": -7.2,
+     "target": "9ddc89a7ed",
+     "text": "Ir a habitación con escritorio",
+     "detail": ""
+    },
+    {
+     "yaw": -75.6,
+     "pitch": -7.2,
+     "target": null,
+     "text": "Ventana al jardín",
+     "detail": "Banca ventana verde con vista al jardín y espejo de agua."
+    }
+   ]
+  },
+  {
+   "id": "9ddc89a7ed",
+   "title": "Habitación con escritorio",
+   "file": "/demo/9ddc89a7ed.jpg",
+   "thumb": "/demo/9ddc89a7ed-t.jpg",
+   "hotspots": [
+    {
+     "yaw": -10.8,
+     "pitch": 1.8,
+     "target": "fe1cb6e3c7",
+     "text": "Salir al pasillo",
+     "detail": ""
+    },
+    {
+     "yaw": -104.4,
+     "pitch": 5.4,
+     "target": "36c113204a",
+     "text": "Ir a closet y baño",
+     "detail": ""
+    },
+    {
+     "yaw": -61.2,
+     "pitch": -25.2,
+     "target": null,
+     "text": "Zona de trabajo",
+     "detail": "Escritorio con repisas sobre pared de ladrillo."
+    },
+    {
+     "yaw": 118.8,
+     "pitch": -7.2,
+     "target": null,
+     "text": "Ventana al balcón",
+     "detail": "Vista a las montañas desde la habitación."
+    }
+   ]
+  },
+  {
+   "id": "36c113204a",
+   "title": "Closet y baño",
+   "file": "/demo/36c113204a.jpg",
+   "thumb": "/demo/36c113204a-t.jpg",
+   "hotspots": [
+    {
+     "yaw": -102.6,
+     "pitch": -7.2,
+     "target": "9ddc89a7ed",
+     "text": "Volver a la habitación",
+     "detail": ""
+    },
+    {
+     "yaw": -16.2,
+     "pitch": -7.2,
+     "target": null,
+     "text": "Baño",
+     "detail": "Baño con ducha y ventana."
+    },
+    {
+     "yaw": 86.4,
+     "pitch": -14.4,
+     "target": null,
+     "text": "Closet",
+     "detail": "Repisas y cajonería curva en negro."
+    }
+   ]
+  },
+  {
+   "id": "72a74718af",
+   "title": "Habitación principal",
+   "file": "/demo/72a74718af.jpg",
+   "thumb": "/demo/72a74718af-t.jpg",
+   "hotspots": [
+    {
+     "yaw": -55.8,
+     "pitch": -7.2,
+     "target": "fe1cb6e3c7",
+     "text": "Ir al pasillo",
+     "detail": ""
+    },
+    {
+     "yaw": 14.4,
+     "pitch": -54,
+     "target": "3345394e5c",
+     "text": "Ver otro ángulo",
+     "detail": ""
+    },
+    {
+     "yaw": 97.2,
+     "pitch": -21.6,
+     "target": null,
+     "text": "Estufa de leña",
+     "detail": "Estufa negra junto a la ventana."
+    }
+   ]
+  },
+  {
+   "id": "3345394e5c",
+   "title": "Habitación principal · vista 2",
+   "file": "/demo/3345394e5c.jpg",
+   "thumb": "/demo/3345394e5c-t.jpg",
+   "hotspots": [
+    {
+     "yaw": -102.6,
+     "pitch": -3.6,
+     "target": "81aef7bfa9",
+     "text": "Ir al baño",
+     "detail": ""
+    },
+    {
+     "yaw": 0,
+     "pitch": -54,
+     "target": "72a74718af",
+     "text": "Ver otro ángulo",
+     "detail": ""
+    },
+    {
+     "yaw": 158.4,
+     "pitch": -18,
+     "target": null,
+     "text": "Terraza",
+     "detail": "Salida a terraza con comedor exterior y vista al valle."
+    }
+   ]
+  },
+  {
+   "id": "81aef7bfa9",
+   "title": "Baño principal",
+   "file": "/demo/81aef7bfa9.jpg",
+   "thumb": "/demo/81aef7bfa9-t.jpg",
+   "hotspots": [
+    {
+     "yaw": 133.2,
+     "pitch": 1.8,
+     "target": "3345394e5c",
+     "text": "Volver a la habitación",
+     "detail": ""
+    },
+    {
+     "yaw": -154.8,
+     "pitch": -28.8,
+     "target": null,
+     "text": "Lavamanos",
+     "detail": "Mesón en concreto con canastas de mimbre."
+    },
+    {
+     "yaw": 25.2,
+     "pitch": -10.8,
+     "target": null,
+     "text": "Vestier",
+     "detail": "Zona de closet abierta con paredes de ladrillo."
+    }
+   ]
+  }
+ ]
+}
